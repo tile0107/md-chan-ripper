@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <title>MD-chan Multi-Ripper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="rog-header">
+    <div class="header-text">
+      <div class="badge">FX + COBALT // EXT</div>
+      <h1>MD-chan <span class="accent">Ripper</span></h1>
+      <p class="subtitle">X, TikTok, IG, Shorts, Reddit</p>
+    </div>
+
+    <div class="mascot-box" id="mascot-box">
+      <div class="speech-bubble" id="mascot-speech">Gotowa! Wrzucaj linki, Senpai~</div>
+      <div class="mascot-avatar" id="mascot-avatar" title="Kliknij MD-chan">
+        <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#090d16"/>
+            </linearGradient>
+            <linearGradient id="neonRed" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ff003c"/>
+              <stop offset="100%" stop-color="#ff4d6d"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="70" cy="70" r="64" fill="#111827" stroke="#ff003c" stroke-width="3"/>
+          <circle cx="70" cy="70" r="58" fill="none" stroke="#00f0ff" stroke-width="1" stroke-dasharray="6 4" opacity="0.6"/>
+
+          <path d="M25 65 C20 105, 32 125, 42 130 L98 130 C108 125, 120 105, 115 65 Z" fill="url(#hairGrad)"/>
+
+          <path d="M26 65 C26 32, 114 32, 114 65" fill="none" stroke="#1f2937" stroke-width="8" stroke-linecap="round"/>
+          <path d="M26 65 C26 32, 114 32, 114 65" fill="none" stroke="#ff003c" stroke-width="2" stroke-linecap="round"/>
+          <rect x="16" y="54" width="14" height="28" rx="6" fill="#0f172a" stroke="#ff003c" stroke-width="2.5"/>
+          <rect x="110" y="54" width="14" height="28" rx="6" fill="#0f172a" stroke="#ff003c" stroke-width="2.5"/>
+          <line x1="21" y1="60" x2="21" y2="76" stroke="#00f0ff" stroke-width="2"/>
+          <line x1="119" y1="60" x2="119" y2="76" stroke="#00f0ff" stroke-width="2"/>
+
+          <path d="M38 56 C38 88, 52 104, 70 104 C88 104, 102 88, 102 56 C102 38, 38 38, 38 56 Z" fill="#ffe4d6"/>
+
+          <ellipse cx="49" cy="80" rx="6" ry="3" fill="#ff4d6d" opacity="0.45"/>
+          <ellipse cx="91" cy="80" rx="6" ry="3" fill="#ff4d6d" opacity="0.45"/>
+
+          <g id="eyes-normal">
+            <ellipse cx="53" cy="70" rx="6.5" ry="8" fill="#0f172a"/>
+            <ellipse cx="87" cy="70" rx="6.5" ry="8" fill="#0f172a"/>
+            <circle cx="53" cy="72" r="4" fill="#ff003c"/>
+            <circle cx="87" cy="72" r="4" fill="#ff003c"/>
+            <circle cx="51" cy="67" r="2.2" fill="#ffffff"/>
+            <circle cx="85" cy="67" r="2.2" fill="#ffffff"/>
+          </g>
+
+          <g id="eyes-happy" style="display:none;">
+            <path d="M46 72 Q53 62 60 72" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M80 72 Q87 62 94 72" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <path id="mouth" d="M64 87 Q70 93 76 87" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round"/>
+
+          <path d="M34 58 C36 32, 104 32, 106 58 C96 46, 86 56, 78 44 C70 58, 60 44, 52 56 C44 46, 38 54, 34 58 Z" fill="url(#hairGrad)"/>
+          <path d="M52 44 L48 57" stroke="#ff003c" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M88 44 L92 57" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+
+          <path d="M44 108 L70 118 L96 108 L104 132 L36 132 Z" fill="#111827" stroke="#ff003c" stroke-width="1.5"/>
+          <polygon points="70,115 65,128 75,128" fill="url(#neonRed)"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-top">
+      <span class="panel-label">// STREAM_INPUT</span>
+      <span class="stats" id="stats-counter">Pobrano: <b>0</b></span>
+    </div>
+
+    <textarea id="urls" placeholder="Wklej linki (jeden na linię) lub otwórz film na wspieranej stronie..."></textarea>
+
+    <div class="options-bar">
+      <label class="select-wrap">
+        <span>Tryb:</span>
+        <select id="cobalt-mode">
+          <option value="auto" selected>Wideo (MP4)</option>
+          <option value="audio">Dźwięk (MP3)</option>
+        </select>
+      </label>
+
+      <button id="btn-toggle-settings" class="link-btn" type="button">⚙ API Cobalt</button>
+    </div>
+
+    <div class="settings-drawer" id="settings-drawer" style="display: none;">
+      <div class="settings-grid">
+        <div>
+          <label for="custom-cobalt-url">Własny endpoint Cobalt (opcjonalnie):</label>
+          <input type="url" id="custom-cobalt-url" placeholder="https://twoja-instancja.example.com">
+        </div>
+        <div>
+          <label for="custom-cobalt-key">Klucz API (jeśli wymagany):</label>
+          <input type="text" id="custom-cobalt-key" placeholder="Api-Key ...">
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btn-fetch" class="primary" type="button">Skanuj</button>
+      <button id="btn-download-all" class="accent-btn" type="button">Pobierz wszystkie</button>
+      <button id="btn-clear" class="secondary" type="button">Wyczyść</button>
+    </div>
+  </section>
+
+  <div id="results"></div>
+
+  <footer class="footer-links">
+    <a href="https://tile0107.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+    <a href="https://tile0107.github.io/portfolio/linkownia.html" target="_blank" rel="noopener noreferrer">Linkownia</a>
+    <a href="https://github.com/tile0107" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

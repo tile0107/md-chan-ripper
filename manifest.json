@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "MD-chan Multi-Ripper",
+  "version": "1.0.0",
+  "description": "Pobieranie wideo i audio z X/Twitter, TikTok, Instagram, YouTube Shorts, Reddit i innych platform.",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.fxtwitter.com/*",
+    "https://api.vxtwitter.com/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MD-chan Multi-Ripper"
+  }
+}
